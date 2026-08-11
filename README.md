@@ -6,7 +6,7 @@ Given any PyTorch model and a DataLoader, the `visualisation()` function propaga
 
 ## Case studies
 
-- **SmallCNN** (`notebooks/cyfar10.ipynb`) — a small CNN trained on a binary subset of CIFAR-10 (cats vs. dogs).
+- **SmallCNN** (`notebooks/cifar10.ipynb`) — a small CNN trained on a binary subset of CIFAR-10 (cats vs. dogs).
 - **GMIC** (`notebooks/view2_GMIC.ipynb`) — [GMIC](https://github.com/nyukat/GMIC) (Shen et al., 2021), a multiple-instance-learning CNN for breast-cancer screening, used with its released pretrained weights (no fine-tuning).
 
 ## Repository structure
@@ -15,7 +15,7 @@ cnn-activations/
 
 ├── notebooks/
 
-│ ├── cyfar10.ipynb # SmallCNN case study
+│ ├── cifar10.ipynb # SmallCNN case study
 
 │ └── view2_GMIC.ipynb # GMIC case study
 
