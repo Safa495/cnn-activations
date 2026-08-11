@@ -14,13 +14,13 @@ Given any PyTorch model and a DataLoader, the `visualisation()` function propaga
 cnn-activations/
 
 ├── notebooks/
-
+|
 │ ├── cyfar10.ipynb # SmallCNN case study
-
+| |
 │ └── view2_GMIC.ipynb # GMIC case study
-
+|
 ├── figures/ # generated architecture figures
-
+|
 └── docs/ # notes and references
 
 ## Setup
