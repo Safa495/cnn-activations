@@ -2,7 +2,7 @@
 
 Research code for visualizing and analyzing **dead ReLU neurons** in convolutional neural networks — neurons whose activation never leaves zero across an entire dataset.
 
-Given any PyTorch model and a DataLoader, the `visualisation()` function propagates the data through the model, measures which neurons never activate, and overlays the result directly on the model's architecture graph (built with [torchview](https://github.com/mert-kurttutan/torchview)).
+Given any PyTorch model and a DataLoader, the `visualization()` function propagates the data through the model, measures which neurons never activate, and overlays the result directly on the model's architecture graph (built with [torchview](https://github.com/mert-kurttutan/torchview)).
 
 ## Case studies
 
@@ -36,6 +36,6 @@ CIFAR-10 downloads automatically via `torchvision`. To run the GMIC notebook, cl
 
 Each notebook trains (or loads) its model, then calls:
 ```python
-visualisation(model, dataloader, with_activation=True)
+visualization(model, dataloader, with_activation=True)
 ```
 which saves an annotated architecture figure to `figures/`, highlighting layers containing dead neurons along with their count and percentage.
