@@ -23,8 +23,6 @@ cnn-activations/
 
 ├── figures/ # generated architecture figures
 
-└── docs/ # notes and references
-
 ## Setup
 
 ```bash
