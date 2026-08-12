@@ -13,6 +13,8 @@ Given any PyTorch model and a DataLoader, the `visualization()` function propaga
 
 cnn-activations/
 
+├── viz_utils.py # shared visualization logic (used by both notebooks)
+
 ├── notebooks/
 
 │ ├── cifar10.ipynb # SmallCNN case study
@@ -36,6 +38,7 @@ CIFAR-10 downloads automatically via `torchvision`. To run the GMIC notebook, cl
 
 Each notebook trains (or loads) its model, then calls:
 ```python
+from viz_utils import visualization
 visualization(model, dataloader, with_activation=True)
 ```
 which saves an annotated architecture figure to `figures/`, highlighting layers containing dead neurons along with their count and percentage.
