@@ -61,7 +61,7 @@ def build_correspondence(model, input_size, target_layers):
 
     # Error if the two lists are not the same length
     if len(ordered_nodes) != len(call_order):
-        print(f" ⚠ {len(call_order)} actual calls vs {len(ordered_nodes)} "
+        print(f" {len(call_order)} actual calls vs {len(ordered_nodes)} "
               f"torchview nodes: check depth/expand_nested before continuing")
 
     # One-to-one correspondence by position, with class check
@@ -70,7 +70,7 @@ def build_correspondence(model, input_size, target_layers):
     for call_name, tv_node in zip(call_order, ordered_nodes):
         actual_class = type(named[call_name]).__name__
         if tv_node["class"] != actual_class:
-            print(f" ⚠ misalignment: expected {actual_class} ({call_name}), "
+            print(f" misalignment: expected {actual_class} ({call_name}), "
                   f"found {tv_node['class']} (dot_id={tv_node['dot_id']})")
         mapping[call_name].append(tv_node)
 
@@ -193,7 +193,7 @@ def visualization(model, data, with_activation=False, device=None):
             "nb_dead":  nb_dead,
             "pct_dead": pct,
         }
-        status = f"⚠ {nb_dead} dead ({pct:.1f}%)" if nb_dead > 0 else "✓ none dead"
+        status = f" {nb_dead} dead ({pct:.1f}%)" if nb_dead > 0 else " none dead"
         print(f"  {name} → {status}")
 
     # Step 6: building the correspondence
