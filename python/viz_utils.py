@@ -118,7 +118,7 @@ def rename_clusters(g, mapping):
         g.body[label_idx] = re.sub(r'label=\S+', f'label="{path}"', g.body[label_idx])
 
 
-def visualization(model, data, with_activation=False, device=None):
+def visualization(model, data, with_activation=False, device=None, dpi=None):
     """
     Visualizes the architecture of a PyTorch model with torchview.
     The resulting graph is displayed directly in the notebook cell
@@ -131,6 +131,8 @@ def visualization(model, data, with_activation=False, device=None):
                           True  → torchview annotated with dead neurons in red
         device          : torch device used to run the model when measuring
                            activations (defaults to CUDA if available, else CPU)
+        dpi             : if set, overrides the graph's rendering resolution
+                           (e.g. dpi=300)
 
     Returns:
         the torchview graph (graphviz object), displayed inline by Jupyter
@@ -150,6 +152,8 @@ def visualization(model, data, with_activation=False, device=None):
         model_graph, mapping = build_correspondence(model, input_size, TARGET_LAYERS)
         g = model_graph.visual_graph
         rename_clusters(g, mapping)
+        if dpi is not None:
+            g.graph_attr.update(dpi=str(dpi))
         return model_graph.visual_graph
 
     # Step 3: hooks to measure dead neurons
@@ -238,4 +242,6 @@ def visualization(model, data, with_activation=False, device=None):
 
     # Step 8: rename clusters for display
     rename_clusters(g, mapping)
+    if dpi is not None:
+        g.graph_attr.update(dpi=str(dpi))
     return model_graph.visual_graph

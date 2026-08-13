@@ -19,9 +19,15 @@ cnn-activations/
 
 ├── GMIC.ipynb # GMIC case study
 
-└── python/
+├── python/
 
-  └── viz_utils.py # shared visualization logic (used by both notebooks)
+│ ├── imports.py # single entry point run at the top of cifar10.ipynb
+
+│ ├── cnn.py # SmallCNN model, CIFAR-10 loading, training/loading
+
+│ └── viz_utils.py # shared visualization logic (used by both notebooks)
+
+└── models_weights/ # trained model weights (SmallCNN weights only — see below)
 
 ## Setup
 
@@ -32,11 +38,21 @@ Graphviz must also be installed on the system (`apt install graphviz` / `brew in
 
 CIFAR-10 downloads automatically via `torchvision`. To run the GMIC notebook, clone the [nyukat/GMIC](https://github.com/nyukat/GMIC) repository into a `GMIC/` folder at the repo root, and place the pretrained weights and sample images as expected by the notebook (see `GMIC/models/` and `GMIC/sample_data/images/`).
 
+GMIC's own pretrained weights are not duplicated in `models_weights/` (they're already provided in the `nyukat/GMIC` repo, under their own AGPL-3.0 license).
+
 ## Usage
 
-Each notebook trains (or loads) its model, then calls:
+`cifar10.ipynb` runs in 4 cells:
 ```python
-from viz_utils import visualization
+%run python/imports.py
+cnn = load_cnn(weights="models_weights/smallcnn.pth")
+data_loader = get_cifar_10()
+visualization(cnn, data_loader, with_activation=True, dpi=300)
+```
+`load_cnn` loads the weights if `models_weights/smallcnn.pth` already exists, otherwise it trains SmallCNN from scratch and saves the result there.
+
+`GMIC.ipynb` loads GMIC's released pretrained weights and follows the same last step:
+```python
 visualization(model, dataloader, with_activation=True)
 ```
 which displays an annotated architecture graph directly in the notebook, highlighting layers containing dead neurons along with their count and percentage.
