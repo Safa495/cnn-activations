@@ -118,25 +118,22 @@ def rename_clusters(g, mapping):
         g.body[label_idx] = re.sub(r'label=\S+', f'label="{path}"', g.body[label_idx])
 
 
-def visualization(model, data, with_activation=False, output_name="visualization",
-                   device=None, dpi=None):
+def visualization(model, data, with_activation=False, device=None):
     """
     Visualizes the architecture of a PyTorch model with torchview.
+    The resulting graph is displayed directly in the notebook cell
+    (no file is written to disk).
 
     Arguments:
         model           : any PyTorch model (nn.Module)
         data            : a DataLoader (e.g. val_loader)
         with_activation : False → normal torchview
                           True  → torchview annotated with dead neurons in red
-        output_name     : file name (without extension) for the saved figure,
-                           written to figures/<output_name>.png
         device          : torch device used to run the model when measuring
                            activations (defaults to CUDA if available, else CPU)
-        dpi             : if set, overrides the output resolution of the
-                           annotated figure (e.g. dpi=600 for a high-res export)
 
     Returns:
-        the torchview graph (graphviz object)
+        the torchview graph (graphviz object), displayed inline by Jupyter
     """
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -153,8 +150,6 @@ def visualization(model, data, with_activation=False, output_name="visualization
         model_graph, mapping = build_correspondence(model, input_size, TARGET_LAYERS)
         g = model_graph.visual_graph
         rename_clusters(g, mapping)
-        g.render(f"../figures/{output_name}", cleanup=True, format="png")
-        print(f"Graph saved → {output_name}.png")
         return model_graph.visual_graph
 
     # Step 3: hooks to measure dead neurons
@@ -241,10 +236,6 @@ def visualization(model, data, with_activation=False, output_name="visualization
             )
             print(f"  Annotated: {pytorch_name} → g.body[{idx_body}]")
 
-    # Step 8: saving
+    # Step 8: rename clusters for display
     rename_clusters(g, mapping)
-    if dpi is not None:
-        g.graph_attr.update(dpi=str(dpi))
-    g.render(f"../figures/{output_name}", cleanup=True, format="png")
-    print(f"\nGraph saved → {output_name}.png")
     return model_graph.visual_graph

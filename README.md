@@ -2,26 +2,26 @@
 
 Research code for visualizing and analyzing **dead ReLU neurons** in convolutional neural networks — neurons whose activation never leaves zero across an entire dataset.
 
-Given any PyTorch model and a DataLoader, the `visualization()` function propagates the data through the model, measures which neurons never activate, and overlays the result directly on the model's architecture graph (built with [torchview](https://github.com/mert-kurttutan/torchview)).
+Given any PyTorch model and a DataLoader, the `visualization()` function propagates the data through the model, measures which neurons never activate, and overlays the result directly on the model's architecture graph (built with [torchview](https://github.com/mert-kurttutan/torchview)), displayed inline in the notebook.
 
 ## Case studies
 
-- **SmallCNN** (`notebooks/cifar10.ipynb`) — a small CNN trained on a binary subset of CIFAR-10 (cats vs. dogs).
-- **GMIC** (`notebooks/GMIC.ipynb`) — [GMIC](https://github.com/nyukat/GMIC) (Shen et al., 2021), a multiple-instance-learning CNN for breast-cancer screening, used with its released pretrained weights (no fine-tuning).
+- **SmallCNN** (`cifar10.ipynb`) — a small CNN trained on a binary subset of CIFAR-10 (cats vs. dogs).
+- **GMIC** (`GMIC.ipynb`) — [GMIC](https://github.com/nyukat/GMIC) (Shen et al., 2021), a multiple-instance-learning CNN for breast-cancer screening, used with its released pretrained weights (no fine-tuning).
 
 ## Repository structure
 
 cnn-activations/
 
-├── viz_utils.py # shared visualization logic (used by both notebooks)
+├── README.md
 
-├── notebooks/
+├── cifar10.ipynb # SmallCNN case study
 
-│ ├── cifar10.ipynb # SmallCNN case study
+├── GMIC.ipynb # GMIC case study
 
-│ └── GMIC.ipynb # GMIC case study
+└── python/
 
-├── figures/ # generated architecture figures
+  └── viz_utils.py # shared visualization logic (used by both notebooks)
 
 ## Setup
 
@@ -39,4 +39,4 @@ Each notebook trains (or loads) its model, then calls:
 from viz_utils import visualization
 visualization(model, dataloader, with_activation=True)
 ```
-which saves an annotated architecture figure to `figures/`, highlighting layers containing dead neurons along with their count and percentage.
+which displays an annotated architecture graph directly in the notebook, highlighting layers containing dead neurons along with their count and percentage.
