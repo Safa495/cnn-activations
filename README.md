@@ -21,13 +21,17 @@ cnn-activations/
 
 ├── python/
 
-│ ├── imports.py # single entry point run at the top of cifar10.ipynb
+│ ├── imports.py # entry point run at the top of cifar10.ipynb
+
+│ ├── imports_gmic.py # entry point run at the top of GMIC.ipynb
 
 │ ├── cnn.py # SmallCNN model, CIFAR-10 loading, training/loading
 
+│ ├── gmic_utils.py # GMIC loading, sample-data loading
+
 │ └── viz_utils.py # shared visualization logic (used by both notebooks)
 
-└── models_weights/ # trained model weights (SmallCNN weights only — see below)
+└── models_weights/ # trained model weights — see below
 
 ## Setup
 
@@ -36,9 +40,9 @@ pip install torch torchvision torchview matplotlib pillow numpy tqdm
 ```
 Graphviz must also be installed on the system (`apt install graphviz` / `brew install graphviz`).
 
-CIFAR-10 downloads automatically via `torchvision`. To run the GMIC notebook, clone the [nyukat/GMIC](https://github.com/nyukat/GMIC) repository into a `GMIC/` folder at the repo root, and place the pretrained weights and sample images as expected by the notebook (see `GMIC/models/` and `GMIC/sample_data/images/`).
+CIFAR-10 downloads automatically via `torchvision`. To run the GMIC notebook, clone the [nyukat/GMIC](https://github.com/nyukat/GMIC) repository into a `GMIC/` folder at the repo root, then copy one of the pretrained weight files from `GMIC/models/` to `models_weights/GMIC/sample_model_1.p`.
 
-GMIC's own pretrained weights are not duplicated in `models_weights/` (they're already provided in the `nyukat/GMIC` repo, under their own AGPL-3.0 license).
+GMIC's own pretrained weights are never committed to this repo (`models_weights/GMIC/` is git-ignored): they belong to the `nyukat/GMIC` repo, released under its own AGPL-3.0 license.
 
 ## Usage
 
@@ -51,8 +55,13 @@ visualization(cnn, data_loader, with_activation=True, dpi=300)
 ```
 `load_cnn` loads the weights if `models_weights/smallcnn.pth` already exists, otherwise it trains SmallCNN from scratch and saves the result there.
 
-`GMIC.ipynb` loads GMIC's released pretrained weights and follows the same last step:
+`GMIC.ipynb` follows the same pattern:
 ```python
-visualization(model, dataloader, with_activation=True)
+%run python/imports_gmic.py
+model = load_gmic(weights="models_weights/GMIC/sample_model_1.p")
+data_loader = get_gmic_data()
+visualization(model, data_loader, with_activation=True, dpi=300)
 ```
-which displays an annotated architecture graph directly in the notebook, highlighting layers containing dead neurons along with their count and percentage.
+`load_gmic` only loads — GMIC is never trained here, so the weights file must already exist at that path (see Setup above).
+
+Both calls to `visualization()` display an annotated architecture graph directly in the notebook, highlighting layers containing dead neurons along with their count and percentage.
