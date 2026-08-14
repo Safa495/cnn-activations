@@ -26,12 +26,10 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 class SmallCNN(nn.Module):
-    def __init__(self, p=0.2):
+    def __init__(self):
         super().__init__()
         self.conv1 = nn.Conv2d(3, 20, 4, padding=1)
         self.pool  = nn.MaxPool2d(2, 2)
-        # self.dropout   = nn.Dropout(p)
-        # self.dropout2d = nn.Dropout2d(p)
         self.conv2 = nn.Conv2d(20, 32, 4, padding=1)
         self.adaptive_pool = nn.AdaptiveAvgPool2d((4, 4))
         self.fc1 = nn.Linear(32 * 4 * 4, 64)
