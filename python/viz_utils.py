@@ -118,25 +118,32 @@ def rename_clusters(g, mapping):
         g.body[label_idx] = re.sub(r'label=\S+', f'label="{path}"', g.body[label_idx])
 
 
-def visualization(model, data, with_activation=False, device=None, dpi=None):
+def visualization(model, data, with_activation=False, device=None, dpi=None,
+                   exclude_from_dead_check=None):
     """
     Visualizes the architecture of a PyTorch model with torchview.
     The resulting graph is displayed directly in the notebook cell
     (no file is written to disk).
 
     Arguments:
-        model           : any PyTorch model (nn.Module)
-        data            : a DataLoader (e.g. val_loader)
-        with_activation : False → normal torchview
-                          True  → torchview annotated with dead neurons in red
-        device          : torch device used to run the model when measuring
-                           activations (defaults to CUDA if available, else CPU)
-        dpi             : if set, overrides the graph's rendering resolution
-                           (e.g. dpi=300)
+        model                    : any PyTorch model (nn.Module)
+        data                     : a DataLoader (e.g. val_loader)
+        with_activation          : False → normal torchview
+                                    True  → torchview annotated with dead neurons in red
+        device                   : torch device used to run the model when measuring
+                                    activations (defaults to CUDA if available, else CPU)
+        dpi                      : if set, overrides the graph's rendering resolution
+                                    (e.g. dpi=300)
+        exclude_from_dead_check  : layer names (as in model.named_modules()) to skip
+                                    when coloring dead neurons — still measured and
+                                    printed, just not flagged red in the graph. Use
+                                    this for layers where "dead" isn't meaningful
+                                    (e.g. layers followed by a sigmoid instead of a ReLU).
 
     Returns:
         the torchview graph (graphviz object), displayed inline by Jupyter
     """
+    exclude_from_dead_check = set(exclude_from_dead_check or [])
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -207,6 +214,8 @@ def visualization(model, data, with_activation=False, device=None, dpi=None):
     # Step 7: annotation via idx_body
     for pytorch_name, res in results.items():
         if res["nb_dead"] == 0:
+            continue
+        if pytorch_name in exclude_from_dead_check:
             continue
 
         if pytorch_name not in mapping:
