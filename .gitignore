@@ -4,3 +4,4 @@ GMIC/
 *.pth
 data/
 output.pdf
+!models_weights/*.pth
