@@ -71,7 +71,7 @@ def load_gmic(weights, parameters=None):
         )
 
     model = GMIC(parameters)
-    state_dict = torch.load(weights, map_location="cpu")
+    state_dict = torch.load(weights, map_location="cpu", weights_only=False)
     model.load_state_dict(state_dict, strict=False)
     model.eval()
     return model
